@@ -10,11 +10,17 @@ document.addEventListener('keydown', e => {
 })
 const photo = document.querySelector('#stadt')
 if (photo) {
-  function mark() {
-    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === (location.hash || '#home')))
+  // Preserve links to sections of the previous single-page version.
+  const followSection = () => {
+    const key = location.hash.slice(1)
+    if (['leistungen','uebermich','partner','kontakt'].includes(key)) {
+      location.replace(key + '.html')
+    } else if (['immobilien','finanzierung'].includes(key)) {
+      location.replace('leistungen.html#' + key)
+    }
   }
-  mark()
-  window.addEventListener('hashchange', mark)
+  followSection()
+  window.addEventListener('hashchange', followSection)
   let current = 1
   document.querySelectorAll('.controls button').forEach((button, index) => {
     button.onclick = () => {
